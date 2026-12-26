@@ -1,8 +1,8 @@
 # Andreas Maita
 
-Computer Science graduate from the University of Aberdeen (BSc Hons, 2:1). Most of my interest is in infrastructure: containers, CI/CD, Linux, networking and security. I run a homelab on old hardware and an Oracle ARM VPS, and I am studying for CompTIA Network+, Security+ and Terraform Associate.
+Computer Science graduate from the University of Aberdeen (BSc Hons, 2:1). Most of my interest is in infrastructure: DevOps, containers, CI/CD, Linux, networking and security. I run a homelab on old hardware and an Oracle ARM VPS, and I am studying for CompTIA Network+, Security+ and Terraform Associate.
 
-[LinkedIn](https://www.linkedin.com/in/andreas-maita/)
+[LinkedIn.com/in/andreas-maita/](https://www.linkedin.com/in/andreas-maita/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/0-profile-details.svg">
@@ -111,9 +111,12 @@ Computer Science graduate from the University of Aberdeen (BSc Hons, 2:1). Most 
 
 </details>
 
-## Also
+## Extra fun facts
 
 - Rob Milne Prize for programming excellence in first year
 - Class representative for four years running
 - Freelance Shopify developer: custom themes, JavaScript, stock management and SEO
-- Away from the screen: volleyball, mechanical and digital watches, charity shops and car boot sales
+- Hobbies atm:
+  - Volleyball
+  - Mechanical and digital watches
+  - Thrifting
