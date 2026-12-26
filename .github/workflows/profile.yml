@@ -1,0 +1,75 @@
+name: Update profile graphics
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/profile.yml"]
+
+permissions:
+  contents: write
+
+concurrency: profile-graphics
+
+jobs:
+  graphics:
+    runs-on: ubuntu-latest
+    env:
+      # The optional secret lets the cards count private repositories.
+      CARDS_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Dark cards
+        uses: vn7n24fzkq/github-profile-summary-cards@b3a5e6338c3e18d17c57d7e5e14748681ae433b0 # v0.14.0
+        env:
+          GITHUB_TOKEN: ${{ env.CARDS_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          THEME: github_dark
+          TIME_ZONE: Europe/London
+          EXCLUDE: Roff
+          AUTO_PUSH: false
+
+      # Copy now, because the next run deletes the output folder.
+      - run: mkdir -p assets/dark && cp profile-summary-card-output/github_dark/*.svg assets/dark/
+
+      - name: Light cards
+        uses: vn7n24fzkq/github-profile-summary-cards@b3a5e6338c3e18d17c57d7e5e14748681ae433b0 # v0.14.0
+        env:
+          GITHUB_TOKEN: ${{ env.CARDS_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          THEME: github
+          TIME_ZONE: Europe/London
+          EXCLUDE: Roff
+          AUTO_PUSH: false
+
+      - run: mkdir -p assets/light && cp profile-summary-card-output/github/*.svg assets/light/
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/light/snake.svg?palette=github-light
+            assets/dark/snake.svg?palette=github-dark
+
+      # The card action logs errors without failing, so check what the README needs.
+      - name: Check graphics exist
+        run: |
+          for theme in light dark; do
+            for card in 0-profile-details 1-repos-per-language 2-most-commit-language snake; do
+              test -s "assets/$theme/$card.svg" || { echo "::error::Missing assets/$theme/$card.svg"; exit 1; }
+            done
+          done
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet && exit 0
+          git commit -m "Update profile graphics"
+          git push
